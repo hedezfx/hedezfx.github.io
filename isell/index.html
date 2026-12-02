@@ -10,7 +10,7 @@
 <title>iSell Billing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: deep-purple brand rail on the left, work area on lavender paper; documents are crisp white A4 sheets. */
 :root{
@@ -60,7 +60,7 @@ h1.page{font-family:var(--display);font-weight:600;font-size:26px;margin:0;lette
 .btn svg{width:17px;height:17px}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
 
-.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
 .quick button{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:left;display:flex;gap:14px;align-items:center}
 .quick button:hover{border-color:#c9b9f5;box-shadow:0 10px 30px -18px rgba(75,31,166,.45)}
 .quick .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);flex:none}
@@ -182,6 +182,7 @@ table.list tr.row:hover td{background:#fbf9ff}
   .vw{grid-template-columns:1fr}
   .actions{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
   .tiles{grid-template-columns:repeat(2,1fr)}
+  .quick{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:820px){
   .app{grid-template-columns:1fr}
@@ -320,6 +321,41 @@ table.list tr.row:hover td{background:#fbf9ff}
 .rq-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .rq-del{margin-top:16px;color:var(--bad)}.rq-del svg{width:16px;height:16px}
 @media (max-width:820px){.rq-grid{grid-template-columns:1fr}.rq-clip{max-width:180px}.nav .nb{margin-left:6px}}
+
+/* company letters */
+.lt-doc{width:794px;background:#fff}
+.lt-pg{position:relative;width:794px;height:1123px;overflow:hidden;background:#fff;color:#1E1A2B;font-family:"Manrope",sans-serif}
+.pv-scale .lt-pg+.lt-pg{box-shadow:0 -4px 0 #d9cff2}
+.lt-art{position:absolute;left:0;display:block;pointer-events:none}
+.lt-art-head{top:0;width:794px;height:180px}.lt-art-foot{bottom:0;width:794px;height:90px}
+.lt-art-motif{left:auto;right:0;top:905px;width:230px;height:143px}
+.lt-hd{position:absolute;top:38px;left:85px;right:85px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.lt-logo{width:172px;height:auto;display:block}
+.lt-co{text-align:right}
+.lt-conm{font:400 21px/1.2 "Source Serif 4",Georgia,serif;color:#2A1050;letter-spacing:.01em}
+.lt-tag{margin:3px 0 9px;font:700 8.5px/1.2 "Manrope",sans-serif;letter-spacing:.24em;color:#6A47D6}
+.lt-ln{display:flex;align-items:center;justify-content:flex-end;gap:8px;font:500 11.5px/1.25 "Manrope",sans-serif;color:#3E3858;margin-top:5px}
+.lt-ln img{width:15px;height:15px;flex:none}
+.lt-body{position:absolute;top:204px;left:85px;right:85px}
+.lt-ft{position:absolute;left:85px;right:85px;top:1052px;text-align:center;font:700 8.5px/1.2 "Manrope",sans-serif;letter-spacing:.2em;color:#6E6888}
+.lt-ft span{margin-left:14px;letter-spacing:.08em;color:#8F72E0}
+.lt-measure{position:absolute;left:-12000px;top:0;width:624px;visibility:hidden;font-family:"Manrope",sans-serif;color:#1E1A2B}
+.lt-b{margin:0 0 10px}
+.lt-meta div{font:500 12.5px/1.6 "Manrope",sans-serif}
+.lt-meta span{display:inline-block;width:74px;font-size:9px;font-weight:800;letter-spacing:.2em;color:#8F72E0}
+.lt-to{margin-top:8px;margin-bottom:14px;font:500 14px/1.45 "Manrope",sans-serif}
+.lt-subj{margin:2px 0 14px;padding-left:10px;border-left:4px solid #8F72E0;font:700 15px/1.35 "Source Serif 4",Georgia,serif;letter-spacing:.03em;color:#2A1050}
+.lt-p{font:400 14.5px/1.55 "Manrope",sans-serif;text-align:justify}.lt-left{text-align:left}
+.lt-h{margin:14px 0 5px;font:700 15.5px/1.3 "Source Serif 4",Georgia,serif;color:#2A1050}
+.lt-b>.lt-p+.lt-ul,.lt-b>.lt-ul+.lt-p{margin-top:4px}.lt-ul{padding-left:22px;margin:0}.lt-ul li{font:400 14.5px/1.5 "Manrope",sans-serif;margin:2px 0}.lt-ul li::marker{color:#7A4FE0}
+.lt-sign{position:relative;margin-top:14px;padding-bottom:0}
+.lt-close{font:400 14.5px/1.5 "Manrope",sans-serif}
+.lt-sig{height:54px;display:flex;align-items:flex-end}.lt-sig img{max-height:60px;max-width:220px}
+.lt-name{width:260px;padding-top:6px;border-top:1px solid #CFC3EE;font:700 15.5px/1.3 "Source Serif 4",Georgia,serif;color:#2A1050}
+.lt-role{font:400 13px/1.45 "Manrope",sans-serif;color:#5E5A6E}
+.lt-stamp{position:absolute;left:240px;top:-22px;width:144px;height:144px}
+.lt-sdate{position:absolute;left:240px;width:144px;top:53px;text-align:center;font:800 10.5px/14px "Manrope",sans-serif;letter-spacing:.04em;color:#4B1FA6}
+.lt-edit-body textarea{min-height:260px;line-height:1.55}
 </style>
 <script src="logo.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous"></script>
@@ -336,6 +372,7 @@ table.list tr.row:hover td{background:#fbf9ff}
       <button data-new="quote">+ Quotation</button>
       <button data-new="invoice">+ Invoice</button>
       <button data-new="receipt">+ Receipt</button>
+      <button data-new="letter">+ Letter</button>
     </div>
     <div class="whoami" id="whoami"></div>
   </aside>
@@ -351,7 +388,8 @@ document.getElementById('sideLogo').src = LOGO; document.getElementById('favicon
 const TYPES = {
   quote:   {label:'Quotation', plural:'Quotations', party:'Prepared for', short:'Quote'},
   invoice: {label:'Invoice',   plural:'Invoices',   party:'Billed to',    short:'Invoice'},
-  receipt: {label:'Receipt',   plural:'Receipts',   party:'Received from',short:'Receipt'}
+  receipt: {label:'Receipt',   plural:'Receipts',   party:'Received from',short:'Receipt'},
+  letter:  {label:'Letter',    plural:'Letters',    party:'To',           short:'Letter'}
 };
 const METHODS = ['Cash','Bank transfer (FNB)','Bank transfer (other bank)','Airtel Money','MTN MoMo','Zamtel Kwacha','Zanaco mobile','FNB eWallet','Card','Cheque'];
 const DEFAULTS = {
@@ -359,7 +397,7 @@ const DEFAULTS = {
   bank:{bank:'', accountName:'', account:'', branchCode:'', swift:'', branch:''},
   mobile:{providers:'', number:''},
   tax:{label:'Tax', rate:0},
-  numbering:{quote:{prefix:'QT-',start:1}, invoice:{prefix:'INV-',start:1}, receipt:{prefix:'RCT-',start:1}},
+  numbering:{quote:{prefix:'QT-',start:1}, invoice:{prefix:'INV-',start:1}, receipt:{prefix:'RCT-',start:1}, letter:{prefix:'LTR-',start:1}},
   terms:{quote:'', invoice:'', receipt:''},
   validDays:7, dueDays:7,
   thanks:'',
@@ -381,6 +419,7 @@ const ICONS = {
   trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>',
   back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>',
   inbox:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg>',
+  letter:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
   cash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>'
 };
 const MOTIF = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 200"><g fill="none" stroke="#5e2faf" stroke-width="3" stroke-linejoin="round"><path d="M330 30 H250 L225 55 H150"/><path d="M330 70 H200 L180 90 H90"/><path d="M330 105 H240"/><path d="M330 140 H215 L190 165 H120"/><path d="M330 182 H270 L255 197"/></g><g fill="#fff" stroke="#5e2faf" stroke-width="3"><circle cx="142" cy="55" r="8"/><circle cx="82" cy="90" r="8"/><circle cx="232" cy="105" r="8"/><circle cx="112" cy="165" r="8"/></g></svg>`);
@@ -656,6 +695,7 @@ function statusOf(d){
     if(d.dueDate && d.dueDate < t) return {label:'Overdue', cls:'s-bad'};
     return {label:'Unpaid', cls:'s-warn'};
   }
+  if(d.type==='letter') return d.status==='Sent' ? {label:'Sent', cls:'s-brand'} : {label:'Draft', cls:'s-neutral'};
   if(d.void) return {label:'Void', cls:'s-neutral'};
   return {label:'Paid', cls:'s-ok'};
 }
@@ -685,7 +725,8 @@ function blankDoc(type){
     discount:'', taxOn:false, taxRate:n2(st.tax.rate)||0,
     notes:'', terms:(st.terms||{})[type]||'',
     issuedById: staff.id||'', issuedBy: staff.name||'',
-    status: type==='quote'?'Draft':'', amountReceived:'', method:'Cash', reference:'', invoiceId:'', invoiceNumber:'', quoteId:'', quoteNumber:'' };
+    status: type==='quote'?'Draft':'', amountReceived:'', method:'Cash', reference:'', invoiceId:'', invoiceNumber:'', quoteId:'', quoteNumber:'',
+    ...(type==='letter' ? (()=>{ const sg=ltSign(); return { items:[], client:{name:'',title:'',company:'',phone:'',email:'',address:''}, ref:'', subject:'', greeting:'Dear Sir/Madam,', body:'', closing:'Yours faithfully,', signName:sg.name, signTitle:sg.title, stampOn:true, stampDate:t, status:'Draft', terms:'' }; })() : {}) };
 }
 function fromDoc(type, src){
   const d = blankDoc(type);
@@ -698,6 +739,7 @@ function fromDoc(type, src){
 
 /* ---------------- document (A4) ---------------- */
 function pageHTML(d){
+  if(d.type==='letter') return letterHTML(d);
   const st=S.settings, co=st.company, T=TYPES[d.type], c=calc(d), cur=st.currency||'ZMW';
   const staff = issuerOf(d);
   const meta = [['Date', fdate(d.date)]];
@@ -817,7 +859,7 @@ function fitPreviews(){
 function watchPreviews(){ if(ro) ro.disconnect(); ro = new ResizeObserver(fitPreviews); document.querySelectorAll('.pv-wrap').forEach(w=>ro.observe(w)); document.querySelectorAll('.pv-wrap img').forEach(i=>{ if(!i.complete) i.addEventListener('load', fitPreviews, {once:true}); }); fitPreviews(); }
 
 /* ---------------- export ---------------- */
-const fileBase = d => `iSell ${TYPES[d.type].label} ${docNo(d)} - ${(d.client&&d.client.name)||'Customer'}`.replace(/[\\/:*?"<>|]/g,'');
+const fileBase = d => `iSell ${TYPES[d.type].label} ${docNo(d)} - ${(d.client&&d.client.name)||(d.type==='letter'?(d.subject||'Letter'):'Customer')}`.replace(/[\\/:*?"<>|]/g,'');
 async function renderCanvas(d, scale){
   if(!window.html2canvas || !window.jspdf) throw new Error('The PDF tool is still loading. Wait a moment and try again.');
   try{ await document.fonts.ready; }catch(e){}
@@ -862,6 +904,7 @@ async function downloadPNG(d, btn){
 }
 function busy(btn, on){ if(!btn) return; btn.disabled=on; if(on){ btn.dataset.t=btn.innerHTML; btn.innerHTML='Preparing…'; } else if(btn.dataset.t){ btn.innerHTML=btn.dataset.t; } }
 function waText(d){
+  if(d.type==='letter') return [`Hello ${(d.client&&d.client.name)||''},`, '', `Please find attached our letter ${d.ref||docNo(d)}${d.subject?': '+d.subject:''}.`, '', `${d.signName||''}`, `${S.settings.company.name}`].join('\n').replace(/^Hello ,/, 'Hello,');
   const cur=S.settings.currency, T=TYPES[d.type], nm=(d.client&&d.client.name)||'';
   const lines = [`Hello ${nm},`, ''];
   if(d.type==='quote') lines.push(`Please find attached your ${T.label.toLowerCase()} ${docNo(d)} from ${S.settings.company.name} for ${money(calc(d).total,cur)}. It is valid until ${fdate(d.validUntil)}.`);
@@ -884,7 +927,7 @@ function confirmBox(title, text, okLabel, onOk){
 /* ---------------- navigation ---------------- */
 function go(view, extra){ Object.assign(S, {view}, extra||{}); S.editErr=''; render(); window.scrollTo(0,0); }
 function renderNav(){
-  const items=[['home','Dashboard',ICONS.home],['requests','Quote requests',ICONS.inbox],['quote','Quotations',ICONS.quote],['invoice','Invoices',ICONS.invoice],['receipt','Receipts',ICONS.receipt],['settings','Settings',ICONS.settings]];
+  const items=[['home','Dashboard',ICONS.home],['requests','Quote requests',ICONS.inbox],['quote','Quotations',ICONS.quote],['invoice','Invoices',ICONS.invoice],['receipt','Receipts',ICONS.receipt],['letter','Letters',ICONS.letter],['settings','Settings',ICONS.settings]];
   const cur = S.view==='list' ? S.listType : (S.view==='doc'||S.view==='edit') ? (S.E&&S.view==='edit'?S.E.type:(S.docs.find(d=>d.id===S.docId)||{}).type) : S.view==='req' ? 'requests' : S.view;
   const nr = newReqs();
   $('#nav').innerHTML = items.map(([k,l,ic])=>`<button data-nav="${k}" ${cur===k?'aria-current="page"':''}>${ic}${l}${k==='requests'&&nr?`<span class="nb" aria-label="${nr} new">${nr}</span>`:''}</button>`).join('');
@@ -1011,6 +1054,118 @@ async function linkReqToDoc(d){
   try{ await saveReq(r.id, row); }catch(err){}
 }
 
+
+/* ---------------- company letters on the iSell letterhead ---------------- */
+// Letters are saved like the other documents (type 'letter'). Each page is an exact A4 (794 × 1123 px),
+// so the PDF export, which cuts the drawing every 1123 px, starts every page on a page.
+const LT_TOP = 204, LT_BOTTOM = 1026;                    // where the letter text may run on each page
+const LT_DEF_SIGN = { name:'Joshua Sasiyana Makasa', title:'Director' };
+const ltSign = () => { try{ return JSON.parse(localStorage.getItem('isell.letter.sign.'+ME.id)) || LT_DEF_SIGN; }catch(e){ return LT_DEF_SIGN; } };
+const ltStampDate = iso => { if(!iso) return ''; const [y,m,d] = iso.split('-'); return `${d} ${MON[+m-1].toUpperCase()} ${y}`; };
+function ltBlocks(d){
+  const c = d.client || {}, out = [];
+  const ref = d.ref && String(d.ref).trim() ? d.ref : (d.number ? docNo(d) : '');
+  out.push(`<div class="lt-b lt-meta">${ref ? `<div><span>OUR REF</span>${esc(ref)}</div>` : ''}<div><span>DATE</span>${esc(fdate(d.date))}</div></div>`);
+  const to = [c.name, c.title, c.company, ...String(c.address || '').split('\n')].map(x => String(x || '').trim()).filter(Boolean);
+  if(to.length) out.push(`<div class="lt-b lt-to">${to.map(esc).join('<br>')}</div>`);
+  if(d.subject && String(d.subject).trim()) out.push(`<div class="lt-b lt-subj">RE: ${esc(String(d.subject).trim().toUpperCase())}</div>`);
+  if(d.greeting && String(d.greeting).trim()) out.push(`<div class="lt-b lt-p lt-left">${esc(d.greeting)}</div>`);
+  String(d.body || '').replace(/\r/g, '').split(/\n\s*\n/).map(p => p.replace(/^\n+|\n+$/g, '')).filter(p => p.trim()).forEach(p => {
+    const lines = p.split('\n');
+    if(/^##\s*/.test(p) && lines.length === 1){ out.push(`<div class="lt-b lt-h lt-kn">${esc(p.replace(/^##\s*/, ''))}</div>`); return; }
+    // a paragraph can mix text lines and "- " list lines
+    let html = '', text = [], items = [];
+    const flushT = () => { if(text.length){ html += `<div class="lt-p">${text.map(esc).join('<br>')}</div>`; text = []; } };
+    const flushL = () => { if(items.length){ html += `<ul class="lt-ul">${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`; items = []; } };
+    lines.forEach(l => { if(/^\s*[-•]\s+/.test(l)){ flushT(); items.push(l.replace(/^\s*[-•]\s+/, '')); } else { flushL(); text.push(l); } });
+    flushT(); flushL();
+    out.push(`<div class="lt-b">${html}</div>`);
+  });
+  // keep the last paragraph together with the signature
+  if(out.length > 1 && !/lt-meta|lt-to|lt-subj/.test(out[out.length - 1])) out[out.length - 1] = out[out.length - 1].replace('class="lt-b', 'class="lt-b lt-kn');
+  const sig = staffByName(d.signName), sd = ltStampDate(d.stampDate || d.date);
+  out.push(`<div class="lt-b lt-sign"><div class="lt-close">${esc(d.closing || 'Yours faithfully,')}</div>
+    ${d.stampOn !== false ? `<img class="lt-stamp" src="letter/stamp.webp" alt=""><div class="lt-sdate">${esc(sd)}</div>` : ''}
+    <div class="lt-sig">${sig && sig.signature ? `<img src="${esc(sig.signature)}" alt="">` : ''}</div>
+    <div class="lt-name">${esc(d.signName || '')}</div><div class="lt-role">${esc(d.signTitle || '')}</div><div class="lt-role">For and on behalf of ${esc(S.settings.company.name || 'iSell Innovations')}</div></div>`);
+  return out;
+}
+let ltMeasurer = null;
+function ltPaginate(blocks){
+  if(!ltMeasurer){ ltMeasurer = document.createElement('div'); ltMeasurer.className = 'lt-measure'; document.body.appendChild(ltMeasurer); }
+  ltMeasurer.innerHTML = blocks.join('');
+  const hs = [...ltMeasurer.children].map(el => { const cs = getComputedStyle(el); return el.offsetHeight + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom); });
+  ltMeasurer.innerHTML = '';
+  const room = LT_BOTTOM - LT_TOP, pages = [[]]; let used = 0;
+  blocks.forEach((b, i) => {
+    // keep a heading with the paragraph after it
+    const need = hs[i] + (/lt-kn/.test(b) && hs[i + 1] ? hs[i + 1] : 0);
+    if(used + need > room && pages[pages.length - 1].length){ pages.push([]); used = 0; }
+    pages[pages.length - 1].push(b); used += hs[i];
+  });
+  return pages;
+}
+function letterHTML(d){
+  const co = S.settings.company || {}, addr = String(co.address || '').split('\n').map(x => x.trim()).filter(Boolean).join(', ');
+  const pages = ltPaginate(ltBlocks(d)), n = pages.length;
+  const head = `<img class="lt-art lt-art-head" src="letter/head.webp" alt=""><img class="lt-art lt-art-motif" src="letter/motif.webp" alt=""><img class="lt-art lt-art-foot" src="letter/foot.webp" alt="">
+    <div class="lt-hd"><img class="lt-logo" src="${LOGO}" alt="iSell Innovations"><div class="lt-co">
+      <div class="lt-conm">${esc(co.name || 'iSell Innovations')}</div><div class="lt-tag">TECHNOLOGY SUPPLY · IT SERVICES · SYSTEMS · SECURITY</div>
+      ${addr ? `<div class="lt-ln">${esc(addr)}<img src="letter/pin.webp" alt=""></div>` : ''}${co.email ? `<div class="lt-ln">${esc(co.email)}<img src="letter/mail.webp" alt=""></div>` : ''}${co.phones ? `<div class="lt-ln">${esc(co.phones)}<img src="letter/phone.webp" alt=""></div>` : ''}</div></div>`;
+  return `<div class="lt-doc">${pages.map((p, i) => `<div class="lt-pg">${head}<div class="lt-body">${p.join('')}</div>
+    <div class="lt-ft">SUPPLY · REPAIRS &amp; MAINTENANCE · SYSTEM DEVELOPMENT · NETWORKING &amp; CYBERSECURITY${n > 1 ? `<span>Page ${i + 1} of ${n}</span>` : ''}</div></div>`).join('')}</div>`;
+}
+function letterEditHTML(){
+  const E = S.E, st = S.settings, isNew = !E.id, step = (n, t) => `<h3><span class="step">${n}</span>${t}</h3>`;
+  return `<div class="topline"><div><button class="btn ghost small" data-nav="letter">${ICONS.back} Letters</button>
+    <h1 class="page" style="margin-top:6px">${isNew ? 'New letter' : 'Edit letter ' + esc(docNo(E))}</h1>
+    <p class="sub">${isNew ? `It will be reference ${esc((st.numbering.letter || {}).prefix || '')}${String(nextNumber('letter')).padStart(5, '0')} when you save.` : 'Changes update this letter for everyone.'}</p></div></div>
+  <div class="ed">
+    <div class="ed-form">
+      <section class="sec">${step(1, 'Who it’s to')}<div class="grid2">
+        ${field('Name', 'client.name', E.client.name, {list:'dl-customers', ph:'e.g. Mrs Banda, or leave empty'})}
+        ${field('Position (optional)', 'client.title', E.client.title || '', {ph:'e.g. Procurement Officer'})}
+        ${field('Organisation (optional)', 'client.company', E.client.company)}
+        ${field('Address (optional)', 'client.address', E.client.address, {area:true, ph:'One line per address line'})}</div></section>
+      <section class="sec">${step(2, 'Letter')}<div class="grid2">
+        ${field('Date', 'date', E.date, {type:'date'})}${field('Our reference (optional)', 'ref', E.ref || '', {ph:'Leave empty to use ' + ((st.numbering.letter || {}).prefix || '') + '…'})}
+        ${field('Subject', 'subject', E.subject || '', {full:true, ph:'e.g. Clarification on our quotation'})}
+        ${field('Greeting', 'greeting', E.greeting || '', {full:true, ph:'Dear Sir/Madam,'})}
+        ${field('Letter text', 'body', E.body || '', {area:true, full:true, cls:'lt-edit-body', ph:'Type your letter here.', hint:'Leave an empty line between paragraphs. For a heading, start a line with ##. For a list, start each line with -.'})}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn small" data-ltins="## ">+ Heading</button><button class="btn small" data-ltins="- ">+ List item</button></div></section>
+      <section class="sec">${step(3, 'Sign-off and stamp')}<div class="grid2">
+        ${field('Closing', 'closing', E.closing || 'Yours faithfully,', {select:['Yours faithfully,', 'Yours sincerely,', 'Kind regards,', 'Best regards,']})}<div></div>
+        ${field('Signed by', 'signName', E.signName || '', {list:'dl-staff', hint:'If this name is saved in Settings with a signature, the signature is added.'})}
+        ${field('Their title', 'signTitle', E.signTitle || '', {ph:'e.g. Director'})}
+        ${field('Company stamp', 'stampOn', E.stampOn === false ? 'no' : 'yes', {select:[['yes', 'Show the stamp'], ['no', 'No stamp']]})}
+        ${E.stampOn === false ? '<div></div>' : field('Date on the stamp', 'stampDate', E.stampDate || E.date, {type:'date'})}</div></section>
+      ${S.editErr ? `<div class="err" role="alert">${esc(S.editErr)}</div>` : ''}
+      <div class="savebar"><button class="btn primary" id="saveDoc">Save letter</button><button class="btn" id="cancelEdit">Cancel</button><span class="hint">After saving you can download the PDF.</span></div>
+    </div>
+    <div class="ed-prev"><div class="prev-card"><div class="prev-bar"><span>Live preview</span><span>A4</span></div><div class="pv-wrap"><div class="pv-scale" id="pv">${pageHTML(E)}</div></div></div></div>
+  </div>
+  <datalist id="dl-customers">${customers().map(c => `<option value="${esc(c.name)}">${esc(c.company || c.phone || '')}</option>`).join('')}</datalist>
+  <datalist id="dl-staff">${[...new Set([LT_DEF_SIGN.name, ...(st.staff || []).map(s => s.name)])].map(n => `<option value="${esc(n)}">`).join('')}</datalist>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ltins]'); if(!b || S.view !== 'edit' || !S.E || S.E.type !== 'letter') return;
+  const ta = $('#f_body'); if(!ta) return;
+  const s = ta.selectionStart, v = ta.value, before = v.slice(0, s), pre = before && !before.endsWith('\n\n') ? (before.endsWith('\n') ? '\n' : '\n\n') : '';
+  ta.value = before + pre + b.dataset.ltins + v.slice(s); const pos = s + pre.length + b.dataset.ltins.length;
+  ta.focus(); ta.setSelectionRange(pos, pos); S.E.body = ta.value; updatePreview();
+});
+document.addEventListener('change', e => {
+  if(S.view === 'edit' && S.E && S.E.type === 'letter'){
+    const t = e.target;
+    if(t.dataset.path === 'stampOn'){ S.E.stampOn = t.value !== 'no'; if(S.E.stampOn && !S.E.stampDate) S.E.stampDate = S.E.date; rerenderKeep(); }
+    if(t.dataset.path === 'signName'){ const s = staffByName(t.value); if(s && s.role && !S.E.signTitle){ S.E.signTitle = s.role; const el = $('#f_signTitle'); if(el) el.value = s.role; } if(t.value.trim() === LT_DEF_SIGN.name && !S.E.signTitle){ S.E.signTitle = LT_DEF_SIGN.title; const el = $('#f_signTitle'); if(el) el.value = LT_DEF_SIGN.title; } updatePreview(); }
+    if(t.dataset.path === 'date' && !S.E._stampTouched){ S.E.stampDate = S.E.date; const el = $('#f_stampDate'); if(el) el.value = S.E.date; updatePreview(); }
+    if(t.dataset.path === 'stampDate') S.E._stampTouched = true;
+  }
+  if(S.view === 'doc' && e.target.id === 'lstat'){ const d = S.docs.find(x => x.id === S.docId); if(!d) return; const n = clone(d); n.status = e.target.value; n.updatedAt = Date.now();
+    storeSaveDoc(n).then(() => { render(); toast('Status: ' + n.status); }).catch(err => toast(writeErr(err))); }
+});
+
 /* ---------------- render ---------------- */
 function softRender(){ if(S.view==='edit'||S.view==='settings') { renderNav(); return; } render(); }
 function render(){
@@ -1035,7 +1190,7 @@ function rowHTML(d){
     <td><span class="chip t-${d.type}">${TYPES[d.type].short}</span></td>
     <td>${esc(c2.name||'—')}<div class="hint">${esc(c2.company||'')}</div></td>
     <td class="hide-sm">${esc(fdate(d.date))}</td>
-    <td class="num">${esc(money(docAmount(d)))}</td>
+    <td class="num">${d.type==='letter' ? `<span class="hint">${esc(d.subject||'')}</span>` : esc(money(docAmount(d)))}</td>
     <td><span class="chip ${st.cls}">${st.label}</span></td></tr>`;
 }
 function homeHTML(){
@@ -1050,11 +1205,12 @@ function homeHTML(){
   const openQSum = openQ.reduce((s,d)=>s+calc(d).total,0);
   const monthDocs = S.docs.filter(d=>(d.date||'').startsWith(ym)).length;
   const recent = [...S.docs].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,10);
-  return `<div class="topline"><div><h1 class="page">Billing</h1><p class="sub">Quotations, invoices and receipts for ${esc(S.settings.company.name)}</p></div></div>
+  return `<div class="topline"><div><h1 class="page">Billing</h1><p class="sub">Quotations, invoices, receipts and letters for ${esc(S.settings.company.name)}</p></div></div>
   <div class="quick">
     <button data-new="quote"><span class="ic">${ICONS.quote}</span><span><b>New quotation</b><small>Price list for a customer before they buy</small></span></button>
     <button data-new="invoice"><span class="ic">${ICONS.invoice}</span><span><b>New invoice</b><small>Ask a customer to pay</small></span></button>
     <button data-new="receipt"><span class="ic">${ICONS.receipt}</span><span><b>New receipt</b><small>Proof that a customer has paid</small></span></button>
+    <button data-new="letter"><span class="ic">${ICONS.letter}</span><span><b>New letter</b><small>A company letter on the iSell letterhead</small></span></button>
   </div>
   ${newReqs() ? `<button class="rq-alert" data-nav="requests"><span class="ic">${ICONS.inbox}</span><span><b>${newReqs()} new quote request${newReqs()===1?'':'s'} from the website</b><small>Price them and reply on WhatsApp</small></span>${ICONS.arrow}</button>` : ''}
   <div class="tiles">
@@ -1073,10 +1229,10 @@ function listHTML(){
   let rows = S.docs.filter(d=>d.type===type);
   const statuses=[...new Set(rows.map(d=>statusOf(d).label))];
   if(S.filter.status!=='all') rows=rows.filter(d=>statusOf(d).label===S.filter.status);
-  if(q) rows=rows.filter(d=>[docNo(d), d.client&&d.client.name, d.client&&d.client.company, d.client&&d.client.phone, ...(d.items||[]).map(i=>i.name)].join(' ').toLowerCase().includes(q));
+  if(q) rows=rows.filter(d=>[docNo(d), d.client&&d.client.name, d.client&&d.client.company, d.client&&d.client.phone, d.subject, ...(d.items||[]).map(i=>i.name)].join(' ').toLowerCase().includes(q));
   rows.sort((a,b)=>(n2(b.number)-n2(a.number))||((b.updatedAt||0)-(a.updatedAt||0)));
   const sum = rows.reduce((s,d)=>s+docAmount(d),0);
-  return `<div class="topline"><div><h1 class="page">${T.plural}</h1><p class="sub">${rows.length} shown · ${esc(money(sum))}</p></div>
+  return `<div class="topline"><div><h1 class="page">${T.plural}</h1><p class="sub">${rows.length} shown${type==='letter' ? '' : ' · ' + esc(money(sum))}</p></div>
     <button class="btn primary" data-new="${type}">+ New ${T.label.toLowerCase()}</button></div>
   <section class="panel"><div class="panel-h"><h2>All ${T.plural.toLowerCase()}</h2>
     <div class="filters"><input id="fq" type="search" placeholder="Search customer, number or product" value="${esc(S.filter.q)}" aria-label="Search">
@@ -1112,13 +1268,16 @@ function docViewHTML(){
       ${d.quoteId?`<button class="btn ghost" data-open="${esc(d.quoteId)}">From quotation ${esc(d.quoteNumber||'')}</button>`:''}
       <button class="btn small" id="cancelInv">${d.cancelled?'Restore invoice':'Cancel invoice'}</button></div>`;
   }
+  if(d.type==='letter'){
+    side=`<div class="grp"><h4>Letter</h4><div class="f"><label for="lstat">Status</label><select id="lstat">${['Draft','Sent'].map(s=>`<option ${(d.status||'Draft')===s?'selected':''}>${s}</option>`).join('')}</select></div></div>`;
+  }
   if(d.type==='receipt'){
     side=`<div class="grp"><h4>Linked</h4>${d.invoiceId?`<button class="btn" data-open="${esc(d.invoiceId)}">${ICONS.invoice} Open invoice ${esc(d.invoiceNumber||'')}</button>`:'<div class="hint">Cash sale, not linked to an invoice.</div>'}
       <button class="btn small" id="voidRct">${d.void?'Restore receipt':'Mark receipt as void'}</button></div>`;
   }
   return `<div class="topline"><div><button class="btn ghost small" data-nav="${d.type}">${ICONS.back} ${T.plural}</button>
       <h1 class="page" style="margin-top:6px">${T.label} ${esc(docNo(d))} <span class="chip ${st.cls}" style="vertical-align:middle">${st.label}</span></h1>
-      <p class="sub">${esc((d.client&&d.client.name)||'')} · ${esc(fdate(d.date))} · ${esc(money(docAmount(d)))}</p></div></div>
+      <p class="sub">${esc((d.client&&d.client.name)||'')} · ${esc(fdate(d.date))} · ${d.type==='letter' ? esc(d.subject||'') : esc(money(docAmount(d)))}</p></div></div>
   <div class="vw">
     <div class="vw-doc"><div class="pv-wrap"><div class="pv-scale">${pageHTML(d)}</div></div></div>
     <div class="actions">
@@ -1128,7 +1287,7 @@ function docViewHTML(){
         <button class="btn" id="cpMsg">${ICONS.chat} Copy WhatsApp message</button></div>
       ${side}
       <div class="grp"><h4>Manage</h4>
-        ${(()=>{ const k=stampKind(d); if(k==='void'||k==='cancelled') return ''; return (k==='paid'||k==='paidfull') ? `<button class="btn" id="stampOff">Remove PAID stamp</button>` : `<button class="btn" id="stampOn">✓ Add PAID stamp</button>`; })()}
+        ${(()=>{ const k=stampKind(d); if(d.type==='letter'||k==='void'||k==='cancelled') return ''; return (k==='paid'||k==='paidfull') ? `<button class="btn" id="stampOff">Remove PAID stamp</button>` : `<button class="btn" id="stampOn">✓ Add PAID stamp</button>`; })()}
         <button class="btn" id="editDoc">${ICONS.edit} Edit</button>
         <button class="btn" id="dupDoc">${ICONS.copy} Make a copy</button>
         ${isAdmin()?`<button class="btn danger" id="delDoc">${ICONS.trash} Delete</button>`:''}</div>
@@ -1143,7 +1302,7 @@ document.addEventListener('click', async e=>{
   if(id==='dlPng') return downloadPNG(d, e.target.closest('button'));
   if(id==='cpMsg') return copyText(waText(d));
   if(id==='editDoc') return go('edit',{E:clone(d)});
-  if(id==='dupDoc'){ const n=clone(d); delete n.id; n.number=null; n.stamp=''; n.stampDate=''; n.date=todayISO(); if(n.type==='quote'){ n.validUntil=addDays(n.date,n2(S.settings.validDays)||7); n.status='Draft'; } if(n.type==='invoice'){ n.dueDate=addDays(n.date,n2(S.settings.dueDays)||7); n.cancelled=false; n.quoteId=''; n.quoteNumber=''; } if(n.type==='receipt'){ n.void=false; } return go('edit',{E:n}); }
+  if(id==='dupDoc'){ const n=clone(d); delete n.id; n.number=null; n.stamp=''; n.stampDate=''; n.date=todayISO(); if(n.type==='quote'){ n.validUntil=addDays(n.date,n2(S.settings.validDays)||7); n.status='Draft'; } if(n.type==='invoice'){ n.dueDate=addDays(n.date,n2(S.settings.dueDays)||7); n.cancelled=false; n.quoteId=''; n.quoteNumber=''; } if(n.type==='receipt'){ n.void=false; } if(n.type==='letter'){ n.status='Draft'; n.ref=''; n.stampDate=n.date; } return go('edit',{E:n}); }
   if(id==='toInvoice') return go('edit',{E:fromDoc('invoice', d)});
   if(id==='toReceipt') return go('edit',{E:fromDoc('receipt', d)});
   if(id==='delDoc') return confirmBox(`Delete ${TYPES[d.type].label.toLowerCase()} ${docNo(d)}?`, 'This removes it for everyone. This cannot be undone.', 'Delete', async()=>{ try{ await storeDeleteDoc(d.id); toast('Deleted'); go('list',{listType:d.type}); }catch(err){ toast(writeErr(err)); } });
@@ -1177,6 +1336,7 @@ function itemsHTML(){
   </div>`).join('');
 }
 function editHTML(){
+  if(S.E.type==='letter') return letterEditHTML();
   const E=S.E, T=TYPES[E.type], st=S.settings, isNew=!E.id, c=calc(E);
   const unpaid = S.docs.filter(d=>d.type==='invoice'&&!d.cancelled&&(calc(d).total-invoicePaid(d)>0.004||d.id===E.invoiceId));
   let dates;
@@ -1189,7 +1349,7 @@ function editHTML(){
   return `<div class="topline"><div><button class="btn ghost small" data-nav="${E.type}">${ICONS.back} ${T.plural}</button>
     <h1 class="page" style="margin-top:6px">${isNew?'New '+T.label.toLowerCase():'Edit '+T.label.toLowerCase()+' '+esc(docNo(E))}</h1>
     <p class="sub">${isNew?`It will be number ${esc((st.numbering[E.type]||{}).prefix||'')}${String(nextNumber(E.type)).padStart(5,'0')} when you save.`:'Changes update this document for everyone.'}</p></div>
-    ${isNew&&!E.quoteId&&!E.invoiceId?`<div class="typeswitch" role="group" aria-label="Document type">${Object.keys(TYPES).map(k=>`<button data-switch="${k}" aria-pressed="${E.type===k}">${TYPES[k].label}</button>`).join('')}</div>`:''}</div>
+    ${isNew&&!E.quoteId&&!E.invoiceId?`<div class="typeswitch" role="group" aria-label="Document type">${Object.keys(TYPES).filter(k=>k!=='letter').map(k=>`<button data-switch="${k}" aria-pressed="${E.type===k}">${TYPES[k].label}</button>`).join('')}</div>`:''}</div>
   <div class="ed">
     <div class="ed-form">
       <section class="sec">${step(1,'Customer')}<div class="grid2">
@@ -1268,6 +1428,19 @@ document.addEventListener('click', async e=>{
   if(b.dataset.rm!==undefined){ E.items.splice(+b.dataset.rm,1); if(!E.items.length) E.items.push({name:'',desc:'',qty:1,price:''}); $('#items').innerHTML=itemsHTML(); updatePreview(); }
   if(b.dataset.switch){ const nt=b.dataset.switch; if(nt!==E.type){ const n=blankDoc(nt); n.client=E.client; n.items=E.items; n.discount=E.discount; n.taxOn=E.taxOn; n.taxRate=E.taxRate; n.notes=E.notes; n.issuedById=E.issuedById; n.issuedBy=E.issuedBy; S.E=n; render(); } }
   if(b.id==='cancelEdit'){ if(E.id) go('doc',{docId:E.id}); else go('home'); }
+  if(b.id==='saveDoc' && E.type==='letter'){
+    if(!String(E.body||'').trim() && !String(E.subject||'').trim()){ S.editErr='Please type the letter (step 2).'; return rerenderKeep(); }
+    const d=clone(E); delete d._stampTouched; d.items=[]; d.stampOn = d.stampOn!==false && d.stampOn!=='no';
+    d.signName=String(d.signName||'').trim(); d.issuedBy=d.signName; const s=staffByName(d.signName); d.issuedById=s?s.id:'';
+    if(!d.signName){ S.editErr='Please type who is signing the letter (step 3).'; return rerenderKeep(); }
+    try{ localStorage.setItem('isell.letter.sign.'+ME.id, JSON.stringify({name:d.signName, title:d.signTitle||''})); }catch(e){}
+    if(!E.id && !E.newId) E.newId = crypto.randomUUID(); if(!d.id) d.id = E.newId; delete d.newId;
+    if(!d.number) d.number=nextNumber('letter'); if(!d.createdAt) d.createdAt=Date.now(); d.updatedAt=Date.now();
+    b.disabled=true; b.textContent='Saving…';
+    try{ const saved=await storeSaveDoc(d); toast(`Saved letter ${docNo(saved)}`); go('doc',{docId:saved.id, E:null}); }
+    catch(err){ S.editErr=writeErr(err); b.disabled=false; rerenderKeep(); }
+    return;
+  }
   if(b.id==='saveDoc'){
     const items=E.items.filter(it=>String(it.name).trim()||n2(it.price));
     if(!String(E.client.name).trim()){ S.editErr='Please enter the customer name (step 1).'; return rerenderKeep(); }
@@ -1319,6 +1492,7 @@ function settingsHTML(){
     <section class="sec"><h3>Numbers, dates and tax</h3><div class="grid3">
       ${sf('Quotation prefix','numbering.quote.prefix',nb.quote.prefix)}${sf('Invoice prefix','numbering.invoice.prefix',nb.invoice.prefix)}${sf('Receipt prefix','numbering.receipt.prefix',nb.receipt.prefix)}
       ${sf('First quotation no.','numbering.quote.start',nb.quote.start,{num:true,type:'number'})}${sf('First invoice no.','numbering.invoice.start',nb.invoice.start,{num:true,type:'number'})}${sf('First receipt no.','numbering.receipt.start',nb.receipt.start,{num:true,type:'number'})}
+      ${sf('Letter prefix','numbering.letter.prefix',(nb.letter||{}).prefix)}${sf('First letter no.','numbering.letter.start',(nb.letter||{}).start,{num:true,type:'number'})}<div></div>
       ${sf('Quotes valid for (days)','validDays',SD.validDays,{num:true,type:'number'})}${sf('Invoices due in (days)','dueDays',SD.dueDays,{num:true,type:'number'})}<div></div>
       ${sf('Tax name','tax.label',SD.tax.label)}${sf('Default tax rate (%)','tax.rate',SD.tax.rate,{num:true,type:'number'})}</div>
       <p class="hint" style="margin:10px 0 0">Numbers continue from the highest number already used, so they never repeat.</p></section>
