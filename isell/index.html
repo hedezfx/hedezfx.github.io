@@ -299,6 +299,27 @@ table.list tr.row:hover td{background:#fbf9ff}
 .teamrow .who{flex:1;min-width:180px}.teamrow .who b{display:block}.teamrow .who span{color:var(--muted);font-size:13px}
 .tag{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--brand-soft);color:var(--brand)}
 .readonly-note{background:var(--brand-soft);color:var(--brand-deep);border-radius:14px;padding:12px 14px;font-weight:600;margin-bottom:16px}
+
+/* quote requests */
+.nav .nb{margin-left:auto;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:#ff5d8f;color:#fff;font-size:12px;font-weight:800;display:inline-grid;place-items:center}
+.rq-alert{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:0 0 18px;padding:14px 18px;border-radius:16px;border:1px solid #d9c9fb;background:#f4eeff;color:var(--ink);cursor:pointer}
+.rq-alert .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff;color:var(--brand)}
+.rq-alert svg{width:20px;height:20px}.rq-alert>svg{margin-left:auto;color:var(--brand)}
+.rq-alert b{display:block}.rq-alert small{color:#57506f}
+.rq-seg{display:flex;flex-wrap:wrap;gap:6px}
+.rq-seg button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer}
+.rq-seg button i{font-style:normal;color:#8a83a3;margin-left:2px}
+.rq-seg button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}.rq-seg button[aria-pressed="true"] i{color:#e6dcff}
+.rq-clip{max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rq-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start}
+.rq-body{padding:16px 18px 20px}
+.rq-details{margin:0 0 16px;padding:14px 16px;border-radius:14px;background:#f6f3fc;white-space:pre-wrap;line-height:1.55}
+.rq-h{margin:20px 0 10px;font-size:15px}
+.rq-wa{display:flex;flex-wrap:wrap;gap:8px}.rq-wa .btn svg{width:17px;height:17px}
+.rq-body .facts a{color:var(--brand)}.rq-full{width:100%}.rq-full svg{width:18px;height:18px}
+.rq-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.rq-del{margin-top:16px;color:var(--bad)}.rq-del svg{width:16px;height:16px}
+@media (max-width:820px){.rq-grid{grid-template-columns:1fr}.rq-clip{max-width:180px}.nav .nb{margin-left:6px}}
 </style>
 <script src="logo.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous"></script>
@@ -359,6 +380,7 @@ const ICONS = {
   copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
   trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>',
   back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>',
+  inbox:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg>',
   cash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>'
 };
 const MOTIF = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 200"><g fill="none" stroke="#5e2faf" stroke-width="3" stroke-linejoin="round"><path d="M330 30 H250 L225 55 H150"/><path d="M330 70 H200 L180 90 H90"/><path d="M330 105 H240"/><path d="M330 140 H215 L190 165 H120"/><path d="M330 182 H270 L255 197"/></g><g fill="#fff" stroke="#5e2faf" stroke-width="3"><circle cx="142" cy="55" r="8"/><circle cx="82" cy="90" r="8"/><circle cx="232" cy="105" r="8"/><circle cx="112" cy="165" r="8"/></g></svg>`);
@@ -395,7 +417,7 @@ function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on
 const SB_URL = 'https://fwifvwthvgmcclrwdtqm.supabase.co';
 const SB_KEY = 'sb_publishable_sAafIVB3Kv9PIgzX9NRoHA_x_HI5DYQ'; // publishable key: safe in the browser, the database rules decide access
 const sb = supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
-const S = { docs:[], settings: clone(DEFAULTS), view:'home', docId:null, E:null, mode:'db', loaded:false, filter:{q:'', status:'all'}, listType:'quote', editErr:'' };
+const S = { docs:[], settings: clone(DEFAULTS), view:'home', docId:null, E:null, mode:'db', loaded:false, filter:{q:'', status:'all'}, listType:'quote', editErr:'', reqs:[], reqErr:'', reqF:'new', reqId:null };
 const ME = { id:null, email:'', name:'', role:null };
 const isAdmin = () => ME.role === 'admin';
 let channel = null, booted = false;
@@ -419,8 +441,9 @@ async function fetchSettings(){
   return deepMerge(DEFAULTS, (data && data.data) || {});
 }
 async function refreshAll(){
-  const [docs, st] = await Promise.all([fetchAllDocs(), fetchSettings()]);
+  const [docs, st, rq] = await Promise.all([fetchAllDocs(), fetchSettings(), fetchReqs().catch(e => ({ err: netMsg(e) }))]);
   S.docs = docs; S.settings = st;
+  if(Array.isArray(rq)){ S.reqs = rq; S.reqErr = ''; } else S.reqErr = rq.err;
 }
 async function initStore(){
   try{ await refreshAll(); }
@@ -431,6 +454,11 @@ async function initStore(){
     .on('postgres_changes', {event:'*', schema:'public', table:'isell_docs'}, p=>{
       if(p.eventType==='DELETE'){ S.docs=S.docs.filter(x=>x.id!==(p.old&&p.old.id)); }
       else if(p.new && p.new.id){ upsertLocal(rowToDoc(p.new)); }
+      softRender();
+    })
+    .on('postgres_changes', {event:'*', schema:'public', table:'isell_quote_requests'}, p=>{
+      if(p.eventType==='DELETE'){ S.reqs=S.reqs.filter(x=>x.id!==(p.old&&p.old.id)); }
+      else if(p.new && p.new.id){ const i=S.reqs.findIndex(x=>x.id===p.new.id); if(i<0){ S.reqs.unshift(p.new); toast('New quote request from ' + p.new.name); } else S.reqs[i]=p.new; }
       softRender();
     })
     .on('postgres_changes', {event:'*', schema:'public', table:'isell_settings'}, p=>{
@@ -856,15 +884,132 @@ function confirmBox(title, text, okLabel, onOk){
 /* ---------------- navigation ---------------- */
 function go(view, extra){ Object.assign(S, {view}, extra||{}); S.editErr=''; render(); window.scrollTo(0,0); }
 function renderNav(){
-  const items=[['home','Dashboard',ICONS.home],['quote','Quotations',ICONS.quote],['invoice','Invoices',ICONS.invoice],['receipt','Receipts',ICONS.receipt],['settings','Settings',ICONS.settings]];
-  const cur = S.view==='list' ? S.listType : (S.view==='doc'||S.view==='edit') ? (S.E&&S.view==='edit'?S.E.type:(S.docs.find(d=>d.id===S.docId)||{}).type) : S.view;
-  $('#nav').innerHTML = items.map(([k,l,ic])=>`<button data-nav="${k}" ${cur===k?'aria-current="page"':''}>${ic}${l}</button>`).join('');
+  const items=[['home','Dashboard',ICONS.home],['requests','Quote requests',ICONS.inbox],['quote','Quotations',ICONS.quote],['invoice','Invoices',ICONS.invoice],['receipt','Receipts',ICONS.receipt],['settings','Settings',ICONS.settings]];
+  const cur = S.view==='list' ? S.listType : (S.view==='doc'||S.view==='edit') ? (S.E&&S.view==='edit'?S.E.type:(S.docs.find(d=>d.id===S.docId)||{}).type) : S.view==='req' ? 'requests' : S.view;
+  const nr = newReqs();
+  $('#nav').innerHTML = items.map(([k,l,ic])=>`<button data-nav="${k}" ${cur===k?'aria-current="page"':''}>${ic}${l}${k==='requests'&&nr?`<span class="nb" aria-label="${nr} new">${nr}</span>`:''}</button>`).join('');
 }
 document.addEventListener('click', e=>{
-  const nb=e.target.closest('[data-nav]'); if(nb){ const k=nb.dataset.nav; if(k==='home'||k==='settings') go(k); else go('list',{listType:k, filter:{q:'',status:'all'}}); return; }
+  const nb=e.target.closest('[data-nav]'); if(nb){ const k=nb.dataset.nav; if(k==='home'||k==='settings'||k==='requests') go(k); else go('list',{listType:k, filter:{q:'',status:'all'}}); return; }
   const nw=e.target.closest('[data-new]'); if(nw){ go('edit',{E:blankDoc(nw.dataset.new)}); return; }
   const op=e.target.closest('[data-open]'); if(op && !e.target.closest('input,select,textarea')){ go('doc',{docId:op.dataset.open}); return; }
 });
+
+
+/* ---------------- quote requests from the website ---------------- */
+// The iSell website's "Request a quote" form saves requests through a locked, rate-limited database function.
+// Here staff price them, reply on WhatsApp, turn them into quotations and mark them won or lost.
+const RQ = { new:{label:'New', cls:'s-brand'}, quoted:{label:'Quoted', cls:'s-warn'}, won:{label:'Won', cls:'s-ok'}, lost:{label:'Lost', cls:'s-bad'} };
+async function fetchReqs(){
+  const { data, error } = await sb.from('isell_quote_requests').select('*').order('at', {ascending:false}).limit(1000);
+  if(error) throw error; return data;
+}
+const reqById = id => S.reqs.find(r => String(r.id) === String(id));
+const intlPhone = p => { let d = String(p||'').replace(/\D/g,''); if(d.length===10 && d[0]==='0') d = '260' + d.slice(1); if(d.length===9) d = '260' + d; return d; };
+const waTo = (p, text) => `https://wa.me/${intlPhone(p)}?text=${encodeURIComponent(text)}`;
+const firstName = n => String(n||'').trim().split(/\s+/)[0] || 'there';
+const ago = iso => { const s = (Date.now() - new Date(iso)) / 1000; if(s < 60) return 'just now'; if(s < 3600) return Math.floor(s/60) + ' min ago'; if(s < 86400) return Math.floor(s/3600) + ' h ago'; const d = Math.floor(s/86400); return d + ' day' + (d===1?'':'s') + ' ago'; };
+const reqDate = iso => { const d = new Date(iso); return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}, ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
+const newReqs = () => S.reqs.filter(r => r.status === 'new').length;
+async function saveReq(id, row){
+  const r = reqById(id); if(!r) return;
+  const patch = Object.assign({}, row, { handled_by: ME.name || ME.email || null, handled_at: new Date().toISOString() });
+  const { error } = await sb.from('isell_quote_requests').update(patch).eq('id', r.id);
+  if(error) throw error;
+  Object.assign(r, patch);
+}
+function reqToQuote(r){
+  const d = blankDoc('quote');
+  d.client = { name:r.name || '', company:r.organisation || '', phone:r.phone || '', email:r.email || '', address:'' };
+  d.items = [{ name:r.service, desc:r.details || '', qty:1, price: r.amount != null ? n2(r.amount) : '' }];
+  d.notes = r.timing ? 'Requested timing: ' + r.timing : '';
+  d.fromRequest = r.id;
+  return d;
+}
+function reqCsv(){
+  const cell = v => { let s = String(v == null ? '' : v); if(typeof v === 'string' && (/^[=@\t\r]/.test(s) || (/^[+-]/.test(s) && /[A-Za-z(|!]/.test(s)))) s = "'" + s; return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; };
+  const rows = [['Date','Service','Name','Organisation','Phone','Email','When','Details','Status','Quoted (ZMW)','Quotation','Staff note','Handled by'],
+    ...S.reqs.map(r => { const q = r.doc_id && S.docs.find(d => d.id === r.doc_id); return [reqDate(r.at), r.service, r.name, r.organisation, r.phone, r.email, r.timing, r.details, (RQ[r.status]||{}).label || r.status, r.amount, q ? docNo(q) : '', r.note, r.handled_by]; })];
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + rows.map(x => x.map(cell).join(',')).join('\n')], {type:'text/csv'}));
+  a.download = `isell-quote-requests-${todayISO()}.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function reqsHTML(){
+  if(S.reqErr) return `<div class="topline"><div><h1 class="page">Quote requests</h1></div></div><section class="panel"><div class="empty">Couldn’t load quote requests. ${esc(S.reqErr)}</div></section>`;
+  const f = S.reqF, L = S.reqs.filter(r => f === 'all' || r.status === f), c = s => S.reqs.filter(r => s === 'all' || r.status === s).length;
+  const sum = s => S.reqs.filter(r => r.status === s).reduce((a, r) => a + n2(r.amount), 0), decided = c('won') + c('lost');
+  return `<div class="topline"><div><h1 class="page">Quote requests</h1><p class="sub">From the “Request a quote” form on the iSell website. New ones appear here by themselves.</p></div>
+    <button class="btn" id="reqCsv">${ICONS.pdf} Download spreadsheet</button></div>
+  <div class="tiles">
+    <div class="tile accent"><div class="k">To price</div><div class="v">${c('new')}</div><div class="n">New requests waiting</div></div>
+    <div class="tile"><div class="k">Quoted, waiting</div><div class="v">${esc(money(sum('quoted')))}</div><div class="n">${c('quoted')} request${c('quoted')===1?'':'s'}</div></div>
+    <div class="tile"><div class="k">Won</div><div class="v">${esc(money(sum('won')))}</div><div class="n">${c('won')} job${c('won')===1?'':'s'}</div></div>
+    <div class="tile"><div class="k">Win rate</div><div class="v">${decided ? Math.round(c('won') / decided * 100) + '%' : '—'}</div><div class="n">Won out of won + lost</div></div>
+  </div>
+  <section class="panel"><div class="panel-h"><h2>Requests</h2>
+    <div class="rq-seg" role="group" aria-label="Show">${[['new','New'],['quoted','Quoted'],['won','Won'],['lost','Lost'],['all','All']].map(([k, n]) => `<button data-reqf="${k}" aria-pressed="${f===k}">${n} <i>${c(k)}</i></button>`).join('')}</div></div>
+    <div class="tbl-wrap"><table class="list"><thead><tr><th>Received</th><th>Customer</th><th>Service</th><th class="num hide-sm">Quoted</th><th>Status</th></tr></thead>
+    <tbody>${L.map(r => `<tr class="row" data-req="${r.id}" tabindex="0"><td>${esc(ago(r.at))}<div class="hint">${esc(reqDate(r.at))}</div></td>
+      <td>${esc(r.name)}<div class="hint">${esc(r.organisation || r.phone)}</div></td><td>${esc(r.service)}<div class="hint rq-clip">${esc(r.details)}</div></td>
+      <td class="num hide-sm">${r.amount != null ? esc(money(n2(r.amount))) : '—'}</td><td><span class="chip ${(RQ[r.status]||RQ.new).cls}">${(RQ[r.status]||RQ.new).label}</span></td></tr>`).join('')
+      || `<tr><td colspan="5" class="empty">${S.reqs.length ? 'Nothing here.' : 'No quote requests yet. When someone asks for a quote on the iSell website, it appears here.'}</td></tr>`}</tbody></table></div></section>`;
+}
+function reqHTML(){
+  const r = reqById(S.reqId);
+  if(!r) return `<div class="empty">This request no longer exists. <button class="btn" data-nav="requests">Back to quote requests</button></div>`;
+  const st = RQ[r.status] || RQ.new, q = r.doc_id && S.docs.find(d => d.id === r.doc_id), amt = r.amount != null ? n2(r.amount) : 0;
+  const tpl = [['Thanks, pricing it', `Hi ${firstName(r.name)}, this is iSell Innovations. Thanks for your quote request for ${r.service}. We are preparing your quotation and will send it to you shortly.`],
+    ['Ask for a visit', `Hi ${firstName(r.name)}, this is iSell Innovations. To give you an accurate quotation for ${r.service}, can one of our technicians call you or visit? Which day suits you?`],
+    amt > 0 ? ['Send the price', `Hi ${firstName(r.name)}, here is your iSell quotation for ${r.service}: ${money(amt)}.${q ? ' Quotation number ' + docNo(q) + '.' : ''} Reply here to go ahead, or ask us anything.`] : null].filter(Boolean);
+  return `<div class="topline"><div><button class="btn" data-nav="requests">${ICONS.back} Quote requests</button><h1 class="page" style="margin-top:12px">${esc(r.service)}</h1>
+      <p class="sub">${esc(r.name)}${r.organisation ? ' · ' + esc(r.organisation) : ''} · ${esc(reqDate(r.at))}</p></div><span class="chip ${st.cls}" style="font-size:14px;padding:6px 14px">${st.label}</span></div>
+  <div class="rq-grid">
+    <section class="panel rq-main"><div class="panel-h"><h2>What they need</h2></div><div class="rq-body">
+      <p class="rq-details">${esc(r.details)}</p>
+      <dl class="facts"><dt>Name</dt><dd>${esc(r.name)}</dd>${r.organisation ? `<dt>Organisation</dt><dd>${esc(r.organisation)}</dd>` : ''}
+        <dt>Phone</dt><dd><a href="tel:+${intlPhone(r.phone)}">${esc(r.phone)}</a></dd>${r.email ? `<dt>Email</dt><dd><a href="mailto:${esc(r.email)}?subject=${encodeURIComponent('Your iSell quotation: ' + r.service)}">${esc(r.email)}</a></dd>` : ''}
+        ${r.timing ? `<dt>When</dt><dd>${esc(r.timing)}</dd>` : ''}</dl>
+      <h3 class="rq-h">Reply on WhatsApp</h3><div class="rq-wa">${tpl.map(([t, x]) => `<a class="btn" href="${waTo(r.phone, x)}" target="_blank" rel="noopener">${ICONS.chat} ${esc(t)}</a>`).join('')}</div>
+    </div></section>
+    <section class="panel"><div class="panel-h"><h2>Price and progress</h2></div><div class="rq-body">
+      ${q ? `<button class="btn primary rq-full" data-open="${esc(q.id)}">${ICONS.quote} Open quotation ${esc(docNo(q))}</button>` : `<button class="btn primary rq-full" id="reqQuote">${ICONS.quote} Create quotation</button><p class="hint" style="margin:6px 0 0">Opens a new quotation with the customer and service filled in.</p>`}
+      <div class="f" style="margin-top:16px"><label for="reqAmt">Quoted amount (ZMW)</label><input id="reqAmt" inputmode="decimal" value="${r.amount != null ? esc(r.amount) : ''}" placeholder="0.00"></div>
+      <div class="f" style="margin-top:10px"><label for="reqNote">Staff note</label><textarea id="reqNote" maxlength="500" placeholder="Only your team sees this">${esc(r.note || '')}</textarea></div>
+      <div class="rq-acts"><button class="btn" id="reqSave">Save</button>
+        ${r.status !== 'won' ? `<button class="btn" data-reqst="won">Mark won</button>` : ''}${r.status !== 'lost' ? `<button class="btn" data-reqst="lost">Mark lost</button>` : ''}${r.status !== 'new' ? `<button class="btn" data-reqst="new">Reopen</button>` : ''}</div>
+      ${r.handled_by ? `<p class="hint" style="margin-top:12px">Last updated by ${esc(r.handled_by)} · ${esc(reqDate(r.handled_at))}</p>` : ''}
+      ${isAdmin() ? `<button class="btn rq-del" id="reqDel">${ICONS.trash} Delete request</button>` : ''}
+    </div></section>
+  </div>`;
+}
+document.addEventListener('click', async e => {
+  const fb = e.target.closest('[data-reqf]'); if(fb){ S.reqF = fb.dataset.reqf; render(); return; }
+  const row = e.target.closest('[data-req]'); if(row){ go('req', {reqId: row.dataset.req}); return; }
+  if(e.target.closest('#reqCsv')){ reqCsv(); return; }
+  if(S.view !== 'req') return;
+  const r = reqById(S.reqId); if(!r) return;
+  if(e.target.closest('#reqQuote')){ go('edit', {E: reqToQuote(r)}); return; }
+  const sb2 = e.target.closest('#reqSave');
+  if(sb2){ const raw = $('#reqAmt').value.trim(), amt = raw === '' ? null : round2(Math.max(0, n2(raw.replace(/[^\d.]/g,'')))), row2 = { amount: amt, note: $('#reqNote').value.trim() || null };
+    if(amt > 0 && r.status === 'new') row2.status = 'quoted';
+    sb2.disabled = true; try{ await saveReq(r.id, row2); toast(row2.status ? 'Saved and marked quoted' : 'Saved'); render(); }catch(err){ sb2.disabled = false; toast(writeErr(err)); } return; }
+  const sv = e.target.closest('[data-reqst]');
+  if(sv){ const s = sv.dataset.reqst; try{ await saveReq(r.id, { status: s }); toast(s === 'won' ? 'Marked won' : s === 'lost' ? 'Marked lost' : 'Reopened'); render(); }catch(err){ toast(writeErr(err)); } return; }
+  if(e.target.closest('#reqDel')) return confirmBox('Delete this quote request?', 'This removes it for everyone. This cannot be undone.', 'Delete', async () => {
+    const { error } = await sb.from('isell_quote_requests').delete().eq('id', r.id);
+    if(error){ toast(writeErr(error)); return; }
+    S.reqs = S.reqs.filter(x => x.id !== r.id); toast('Request deleted'); go('requests'); });
+});
+document.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.matches('tr[data-req]')) go('req', {reqId: e.target.dataset.req}); });
+// keep the request in step with the quotation made from it
+async function linkReqToDoc(d){
+  if(d.type !== 'quote' || !d.fromRequest) return;
+  const r = reqById(d.fromRequest); if(!r) return;
+  const row = { doc_id: d.id, amount: round2(calc(d).total) };
+  if(r.status === 'new') row.status = 'quoted';
+  if(d.status === 'Accepted') row.status = 'won';
+  if(d.status === 'Declined') row.status = 'lost';
+  try{ await saveReq(r.id, row); }catch(err){}
+}
 
 /* ---------------- render ---------------- */
 function softRender(){ if(S.view==='edit'||S.view==='settings') { renderNav(); return; } render(); }
@@ -878,6 +1023,8 @@ function render(){
   else if(S.view==='doc') m.innerHTML = banner + docViewHTML();
   else if(S.view==='edit') m.innerHTML = banner + editHTML();
   else if(S.view==='settings') m.innerHTML = banner + settingsHTML();
+  else if(S.view==='requests') m.innerHTML = banner + reqsHTML();
+  else if(S.view==='req') m.innerHTML = banner + reqHTML();
   watchPreviews();
 }
 
@@ -909,6 +1056,7 @@ function homeHTML(){
     <button data-new="invoice"><span class="ic">${ICONS.invoice}</span><span><b>New invoice</b><small>Ask a customer to pay</small></span></button>
     <button data-new="receipt"><span class="ic">${ICONS.receipt}</span><span><b>New receipt</b><small>Proof that a customer has paid</small></span></button>
   </div>
+  ${newReqs() ? `<button class="rq-alert" data-nav="requests"><span class="ic">${ICONS.inbox}</span><span><b>${newReqs()} new quote request${newReqs()===1?'':'s'} from the website</b><small>Price them and reply on WhatsApp</small></span>${ICONS.arrow}</button>` : ''}
   <div class="tiles">
     <div class="tile accent"><div class="k">Money owed to you</div><div class="v">${esc(money(owed))}</div><div class="n">${owedN} unpaid invoice${owedN===1?'':'s'}${overdue?` · ${overdue} overdue`:''}</div></div>
     <div class="tile"><div class="k">Received this month</div><div class="v">${esc(money(recSum))}</div><div class="n">${rec.length} receipt${rec.length===1?'':'s'}</div></div>
@@ -950,7 +1098,8 @@ function docViewHTML(){
   let side='';
   if(d.type==='quote'){
     const inv=S.docs.find(x=>x.type==='invoice'&&x.quoteId===d.id);
-    side=`<div class="grp"><h4>Next step</h4>
+    const rq = d.fromRequest && reqById(d.fromRequest);
+    side=`${rq ? `<div class="grp"><h4>From the website</h4><button class="btn" data-req="${rq.id}">${ICONS.inbox} Quote request: ${esc((RQ[rq.status]||RQ.new).label)}</button></div>` : ''}<div class="grp"><h4>Next step</h4>
       ${inv?`<button class="btn" data-open="${esc(inv.id)}">${ICONS.arrow} Open invoice ${esc(docNo(inv))}</button>`:`<button class="btn primary" id="toInvoice">${ICONS.arrow} Turn into invoice</button>`}
       <div class="f"><label for="qstat">Quotation status</label><select id="qstat">${['Draft','Sent','Accepted','Declined'].map(s=>`<option ${ (d.status||'Draft')===s?'selected':''}>${s}</option>`).join('')}</select></div></div>`;
   }
@@ -1003,7 +1152,7 @@ document.addEventListener('click', async e=>{
   if(id==='voidRct'){ const n=clone(d); n.void=!d.void; n.updatedAt=Date.now(); try{ await storeSaveDoc(n); render(); toast(n.void?'Receipt marked void':'Receipt restored'); }catch(err){ toast(writeErr(err)); } }
 });
 document.addEventListener('change', async e=>{
-  if(S.view==='doc' && e.target.id==='qstat'){ const d=S.docs.find(x=>x.id===S.docId); if(!d) return; const n=clone(d); n.status=e.target.value; n.updatedAt=Date.now(); try{ await storeSaveDoc(n); render(); toast('Status: '+n.status); }catch(err){ toast(writeErr(err)); } }
+  if(S.view==='doc' && e.target.id==='qstat'){ const d=S.docs.find(x=>x.id===S.docId); if(!d) return; const n=clone(d); n.status=e.target.value; n.updatedAt=Date.now(); try{ await storeSaveDoc(n); await linkReqToDoc(n); render(); toast('Status: '+n.status); }catch(err){ toast(writeErr(err)); } }
 });
 
 /* ---------------- editor ---------------- */
@@ -1135,7 +1284,7 @@ document.addEventListener('click', async e=>{
     if(!d.createdAt) d.createdAt=Date.now();
     d.updatedAt=Date.now();
     b.disabled=true; b.textContent='Saving…';
-    try{ const saved=await storeSaveDoc(d); toast(`Saved ${TYPES[d.type].label.toLowerCase()} ${docNo(saved)}`); go('doc',{docId:saved.id, E:null}); }
+    try{ const saved=await storeSaveDoc(d); await linkReqToDoc(saved); toast(`Saved ${TYPES[d.type].label.toLowerCase()} ${docNo(saved)}`); go('doc',{docId:saved.id, E:null}); }
     catch(err){ S.editErr=writeErr(err); b.disabled=false; rerenderKeep(); }
   }
 });
