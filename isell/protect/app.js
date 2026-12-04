@@ -178,7 +178,13 @@ function locLine(d) {
   return `<div class="loc">${PIN} Location <b>${since(d.location.at)}</b>${accTxt(d.location.acc)}${pend}${prob}</div>`;
 }
 function seenLine(d) {
-  if (d.status === 'released') return `<div class="seen">released ${d.releasedAt ? fdate(d.releasedAt) : ''} · no longer protected</div>`;
+  if (d.status === 'released') {
+    const when = d.releasedAt ? fdate(d.releasedAt) : '';
+    if (d.releaseState === 'confirmed') return `<div class="seen">released ${when} · <b>phone confirmed it is free</b> ${d.releaseConfirmedAt ? fdate(d.releaseConfirmedAt) : ''}</div>`;
+    if (d.releaseState === 'failed') return `<div class="seen stale">released ${when} · <b>the phone could not fully release</b>${d.releaseError ? ': ' + esc(d.releaseError) : ''} · it retries at every check-in</div>`;
+    const seen = d.lastSeen ? ` · last check-in ${since(d.lastSeen)}` : '';
+    return `<div class="seen stale">released ${when} · <b>waiting for the phone to confirm</b>${d.appVersion && d.appVersion < 3 ? ' (old app version, it can\'t confirm)' : ''}${seen}</div>`;
+  }
   if (!d.lastSeen) return '<div class="seen">not set up yet — never checked in</div>';
   const stale = Date.now() - d.lastSeen > d.graceDays * 86400000;
   return `<div class="seen${stale ? ' stale' : ''}">checked in ${since(d.lastSeen)}${stale ? ' — offline too long, it locks itself' : ''}</div>`;
