@@ -965,8 +965,12 @@ document.addEventListener('click', e=>{
 // Here staff price them, reply on WhatsApp, turn them into quotations and mark them won or lost.
 const RQ = { new:{label:'New', cls:'s-brand'}, quoted:{label:'Quoted', cls:'s-warn'}, won:{label:'Won', cls:'s-ok'}, lost:{label:'Lost', cls:'s-bad'} };
 async function fetchReqs(){
-  const { data, error } = await sb.from('isell_quote_requests').select('*').order('at', {ascending:false}).limit(1000);
-  if(error) throw error; return data;
+  // Supabase returns at most 1,000 rows per request, so read in pages (fixed order, id as tie-breaker)
+  let all = [];
+  for(let from = 0; ; from += 1000){
+    const { data, error } = await sb.from('isell_quote_requests').select('*').order('at', {ascending:false}).order('id', {ascending:false}).range(from, from + 999);
+    if(error) throw error; all = all.concat(data || []); if(!data || data.length < 1000) return all;
+  }
 }
 const reqById = id => S.reqs.find(r => String(r.id) === String(id));
 const intlPhone = p => { let d = String(p||'').replace(/\D/g,''); if(d.length===10 && d[0]==='0') d = '260' + d.slice(1); if(d.length===9) d = '260' + d; return d; };
@@ -1604,7 +1608,7 @@ document.addEventListener('click', async e=>{
   if(b.dataset.trole){ const m=TEAM.find(x=>x.user_id===b.dataset.trole); return confirmBox(`${b.dataset.to==='admin'?'Make':'Change'} ${m.name||m.email} ${b.dataset.to==='admin'?'an admin':'to staff'}?`, b.dataset.to==='admin'?'Admins can delete documents, change settings and manage logins.':'They will still be able to create and edit documents.', 'Yes, change', async()=>{ try{ await adminCall({action:'set_role', user_id:m.user_id, role:b.dataset.to}); toast('Updated'); TEAM=null; loadTeam(); }catch(err){ toast(err.message); } }); }
   if(b.dataset.trm){ const m=TEAM.find(x=>x.user_id===b.dataset.trm); return confirmBox(`Remove ${m.name||m.email}?`, 'They will not be able to sign in to iSell Billing any more. Documents they made stay.', 'Remove', async()=>{ try{ await adminCall({action:'remove_staff', user_id:m.user_id}); toast('Removed'); TEAM=null; loadTeam(); }catch(err){ toast(err.message); } }); }
   if(b.id==='doBackup'){
-    const data = { app:'iSell Billing', exportedAt:new Date().toISOString(), settings:S.settings, docs:S.docs };
+    const data = { app:'iSell Billing', exportedAt:new Date().toISOString(), settings:S.settings, docs:S.docs, quoteRequests:S.reqs || [] };
     await saveFile(`iSell backup ${todayISO()}.json`, new Blob([JSON.stringify(data,null,1)], {type:'application/json'})); return;
   }
   if(b.id==='saveSet'){
