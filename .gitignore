@@ -1,0 +1,7 @@
+# Keep secrets and private files out of the repository (and out of the live site).
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
