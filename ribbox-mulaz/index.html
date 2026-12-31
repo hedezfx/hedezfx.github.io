@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://nksjvozplzybbsgwfvlp.supabase.co wss://nksjvozplzybbsgwfvlp.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Ribbox &amp; Mulaz Business System</title>
+<meta name="claude:search" content="A business management system for two companies, a medical supplier and a furniture maker, in one place. People create quotations, invoices and receipts on each company letterhead, track government tenders, run payroll and keep the books automatically. It looks like a premium finance dashboard with frosted glass cards, a dark pill menu and colours that follow each company logo. Also known as an ERP, accounting and invoicing app.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="One business system for Ribbox Medicals and Equipment Limited and Mulaz WoodCraft: quotations, invoices, receipts, tenders, payroll and books.">
+<meta name="theme-color" content="#0A2342">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230A2342'/%3E%3Cpath d='M9 22V10h7a4 4 0 010 8h-4l6 4' stroke='%231C8790' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/print.css">
+</head>
+<body data-scope="all">
+<div class="app">
+  <header class="top">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    <a class="brandmark" href="#/dashboard" aria-label="Dashboard">
+      <img class="lg lg-rbx" src="assets/ribbox_dark.png" alt="Ribbox"><img class="lg lg-mwc" src="assets/mulaz_dark.png" alt="Mulaz WoodCraft">
+    </a>
+    <div class="switcher" id="switcher" role="tablist" aria-label="Company"></div>
+    <nav class="topnav" id="topnav" aria-label="Main"></nav>
+    <div class="top-tools">
+      <div class="search">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+        <input id="search" type="search" placeholder="Search anything" autocomplete="off" aria-label="Search">
+        <span class="search-ghost" id="search-ghost" aria-hidden="true"></span>
+        <button class="clear-x" id="search-clear" aria-label="Clear search">×</button>
+        <div class="search-out" id="search-out" hidden></div>
+      </div>
+      <a class="icon-btn" href="#/calendar" aria-label="Deadlines"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></a>
+      <a class="icon-btn" href="#/settings" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></a>
+      <span class="avatar" id="avatar" title="Signed in"></span>
+    </div>
+  </header>
+  <nav class="subnav" id="subnav" aria-label="Section"></nav>
+  <main id="main" tabindex="-1"></main>
+  <footer class="foot"><span id="saved"></span><span>Developed by iSell · Powered by M&amp;P Developers</span></footer>
+</div>
+<aside class="drawer" id="drawer" aria-label="Menu"></aside>
+<div class="scrim" id="scrim"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div id="print-root"></div>
+<script src="js/vendor/supabase.js" defer></script>
+<script type="module" src="js/main.js"></script>
+<script src="js/sw-register.js" defer></script>
+</body>
+</html>

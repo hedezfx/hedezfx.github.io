@@ -1,0 +1,63 @@
+/* Motion library: only transform, opacity, filter and clip-path animate. */
+@keyframes pageIn{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes rise{from{opacity:0;transform:translateY(.45em);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes itemIn{from{opacity:0;transform:translateY(6px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes menuIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateX(30px);filter:blur(3px)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(8px)}40%{transform:translateX(-6px)}60%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
+@keyframes shimmer{to{background-position:-200% 0}}
+@keyframes checkPop{from{transform:scale(.4);filter:blur(6px);opacity:0}to{transform:none;filter:none;opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes dissolve{to{opacity:0;transform:translateY(-6px);filter:blur(4px)}}
+@keyframes barUp{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes glow{0%{transform:translate(-10%,-10%) rotate(0)}50%{transform:translate(8%,6%) rotate(40deg)}100%{transform:translate(-10%,-10%) rotate(0)}}
+
+main.enter>*{animation:pageIn var(--t-exp) var(--ease-out) both}
+main.enter>*:nth-child(2){animation-delay:40ms}main.enter>*:nth-child(3){animation-delay:80ms}main.enter>*:nth-child(4){animation-delay:120ms}
+
+/* Text reveal: second line trails the first */
+.reveal span{display:inline-block;animation:rise 480ms var(--ease-out) both}
+.reveal-2{animation:rise 480ms var(--ease-out) 110ms both}
+
+/* Number pop-in */
+.dg{display:inline-block;font-variant-numeric:tabular-nums}
+.dg.in{animation:rise 420ms var(--ease-out) both;animation-delay:calc(var(--i)*32ms)}
+
+/* Stagger table rows and list items */
+.tbl tbody tr,.alerts li,.dl li,.list-item{animation:itemIn var(--t-std) var(--ease-out) both;animation-delay:calc(var(--i,0)*35ms)}
+
+/* Text swap on buttons */
+.swap.leaving{animation:dissolve 140ms var(--ease-in) forwards}
+.swap.entering{animation:rise 240ms var(--ease-out) both}
+
+/* Error shake */
+.shake{animation:shake 350ms var(--ease-out)}
+
+/* Organic shimmer edge glow for "smart" panels */
+.glow-edge{position:relative;isolation:isolate}
+.glow-edge::before{content:"";position:absolute;inset:-40%;z-index:-1;background:conic-gradient(from 90deg,transparent,color-mix(in srgb,var(--accent) 50%,transparent),transparent 40%,color-mix(in srgb,var(--warm,#D9542B) 40%,transparent),transparent 75%);filter:blur(40px);animation:glow 9s ease-in-out infinite;opacity:.55}
+
+/* Shimmer text */
+.shimmer-text{background:linear-gradient(90deg,var(--muted) 0%,var(--ink) 45%,var(--muted) 60%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 1.6s linear infinite}
+
+/* Bars grow from the baseline */
+.bar-stack i,.mini-bars i{transform-origin:bottom;animation:barUp 700ms var(--ease-out) both;animation-delay:calc(var(--i,0)*60ms)}
+
+/* Search clear: words dissolve one by one */
+.search-ghost{position:absolute;left:40px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:13px;white-space:pre}
+.search-ghost.go span{display:inline-block;text-shadow:0 4px 6px rgba(0,0,0,.12);animation:dissolve 380ms var(--ease-in) forwards;animation-delay:calc(var(--i)*35ms)}
+
+/* Card stack fan (used on the letterhead preview) */
+.stack-fan>*{transition:transform var(--t-exp) var(--ease-spring)}
+@media (hover:hover) and (pointer:fine){
+  .stack-fan:hover>*:nth-child(1){transform:rotate(-6deg) translateX(-18px)}
+  .stack-fan:hover>*:nth-child(3){transform:rotate(6deg) translateX(18px)}
+}
+.tilt{transition:transform var(--t-std) var(--ease-out);transform-style:preserve-3d}
+.tilt::after{background:radial-gradient(260px 200px at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.55),transparent 70%)!important}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:1ms!important;animation-delay:0ms!important;transition-duration:1ms!important}
+  .glow-edge::before{animation:none}
+}

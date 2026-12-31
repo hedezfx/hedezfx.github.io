@@ -1,0 +1,37 @@
+@font-face{font-family:"Inter";src:url(../fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(../fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter";src:url(../fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter";src:url(../fonts/inter-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Inter";src:url(../fonts/inter-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Corm";src:url(../fonts/cormorant-garamond-latin-600-italic.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
+
+/* Theme follows the company: Ribbox navy + teal (from its logo), Mulaz espresso + flame red. */
+:root, body[data-scope="all"]{
+  --ink:#0A2342; --ink-2:#13305A; --accent:#1C8790; --accent-2:#1F7CC1; --warm:#D9542B;
+  --bg:#EDF1F5; --bg-2:#E4EAF0; --card:#FFFFFF; --line:rgba(10,35,66,.09); --text:#1D2B3F; --muted:#6C7A8C;
+  --grad:linear-gradient(135deg,#1C8790 0%,#1F6FB8 60%,#0F4C8A 100%);
+  --grad-soft:linear-gradient(135deg,rgba(28,135,144,.12),rgba(217,84,43,.10));
+  --brand-line:linear-gradient(90deg,#D8172B,#F2711C,#F6B91A,#1C9A9F,#1F7CC1 60%,#D9542B);
+}
+body[data-scope="rbx"]{
+  --ink:#0A2342; --ink-2:#13305A; --accent:#1C8790; --accent-2:#1F7CC1;
+  --bg:#ECF3F6; --bg-2:#E1EBF0; --text:#14263D;
+  --grad:linear-gradient(135deg,#1C8790 0%,#1F6FB8 65%,#123F7A 100%);
+  --grad-soft:linear-gradient(135deg,rgba(28,135,144,.14),rgba(31,124,193,.10));
+  --brand-line:linear-gradient(90deg,#D8172B,#F2711C,#F6B91A,#1C9A9F,#1F7CC1);
+}
+body[data-scope="mwc"]{
+  --ink:#2B211C; --ink-2:#3B2D26; --accent:#D9542B; --accent-2:#A8361C;
+  --bg:#F5EFEA; --bg-2:#ECE3DC; --text:#2B211C; --muted:#7C6D63; --line:rgba(43,33,28,.10);
+  --grad:linear-gradient(135deg,#E2683C 0%,#C9472A 55%,#8E2E18 100%);
+  --grad-soft:linear-gradient(135deg,rgba(217,84,43,.14),rgba(43,33,28,.06));
+  --brand-line:linear-gradient(90deg,#2B211C,#D9542B);
+}
+:root{
+  --r-xl:28px; --r-lg:22px; --r-md:16px; --r-sm:12px; --r-pill:999px;
+  --sh-1:0 1px 2px rgba(10,35,66,.04),0 6px 24px rgba(10,35,66,.06);
+  --sh-2:0 12px 40px rgba(10,35,66,.14);
+  --ease-out:cubic-bezier(.22,1,.36,1); --ease-spring:cubic-bezier(.34,1.56,.64,1); --ease-in:cubic-bezier(.4,0,1,1);
+  --t-micro:160ms; --t-std:260ms; --t-exp:420ms;
+  --red:#D8314A; --green:#1E9E6A; --amber:#D98A12; --blue:#2D6FD6; --purple:#7A4FD0;
+}
